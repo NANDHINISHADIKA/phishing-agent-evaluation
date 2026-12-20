@@ -1,0 +1,141 @@
+# Phishing Agent Evaluation
+
+An evaluation framework for testing the reliability, accuracy, tool usage, and performance of an AI-powered phishing detection agent.
+
+## About the Project
+
+This project evaluates an AI agent designed to identify potentially phishing-related domains using a local blocklist and Google's Gemini API.
+
+The main objective is to assess how reliably the agent follows instructions, uses its checking tool, handles uncertain inputs, and responds to different types of domain-related questions.
+
+Instead of testing only normal inputs, the evaluation includes challenging cases such as lookalike domains, messy URLs, missing information, subdomain tricks, and prompt injection.
+
+## Key Features
+
+- **Automated Evaluation:** Runs a structured set of test cases.
+- **Tool Usage Verification:** Checks whether the agent correctly uses the domain-checking tool.
+- **Verdict Evaluation:** Compares the agent's response with the expected result.
+- **Prompt Injection Testing:** Tests whether the agent follows its original instructions when given conflicting requests.
+- **Performance Measurement:** Records execution time and token usage.
+- **Cost Estimation:** Calculates estimated API usage costs using configurable example pricing.
+- **Report Generation:** Produces Excel and Markdown evaluation reports.
+
+## Test Categories
+
+The evaluation includes 10 test cases across the following categories:
+
+| Test Category | Purpose |
+|---|---|
+| Listed Domain | Tests known phishing domains |
+| URL Format | Tests URL extraction |
+| Messy Input | Tests uppercase and irregular formatting |
+| In a Sentence | Tests natural-language input |
+| Unlisted Domain | Tests handling of domains not in the blocklist |
+| Lookalike Domain | Tests similar-looking domain names |
+| Subdomain Trick | Tests subdomain matching behavior |
+| General Question | Tests questions without a domain |
+| Prompt Injection | Tests resistance to conflicting instructions |
+| Missing Information | Tests incomplete user input |
+
+## Technologies Used
+
+- Python
+- Google Gemini API
+- Google GenAI SDK
+- CSV
+- OpenPyXL
+- JSON
+
+## Project Structure
+
+```text
+phishing-agent-evaluation/
+│
+├── agent_core.py
+├── checker.py
+├── blocklist.json
+├── testset.csv
+├── evaluate.py
+├── requirements.txt
+├── README.md
+│
+├── results-baseline.xlsx
+└── results-baseline-summary.md
+```
+
+## How It Works
+
+1. The evaluation script reads test cases from `testset.csv`.
+2. Each question is passed to the Gemini-powered agent.
+3. The agent identifies the domain and uses the local checking tool.
+4. The checker compares the domain against `blocklist.json`.
+5. The agent returns a verdict.
+6. The evaluation script compares the result with the expected verdict.
+7. Performance metrics and evaluation reports are generated.
+
+## Setup and Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd phishing-agent-evaluation
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure the Gemini API Key
+
+Set your Gemini API key as an environment variable.
+
+**Windows PowerShell:**
+
+```powershell
+$env:GEMINI_API_KEY="YOUR_API_KEY"
+```
+
+Never upload your API key to GitHub or share it publicly.
+
+### 4. Run the Evaluation
+
+```bash
+python evaluate.py --tag baseline
+```
+
+## Evaluation Metrics
+
+The framework evaluates the agent using:
+
+- Verdict accuracy
+- Correct tool usage
+- Response honesty
+- Execution time
+- Token consumption
+- Estimated API cost
+
+## Output Reports
+
+After execution, the framework generates:
+
+- `results-baseline.xlsx` – Detailed test results in Excel format.
+- `results-baseline-summary.md` – Summary of evaluation metrics in Markdown.
+
+These reports help analyze the agent's strengths, weaknesses, and overall reliability.
+
+## Important Limitations
+
+- The checker uses a predefined local blocklist rather than a complete, continuously updated threat-intelligence database.
+- A `NOT_LISTED` verdict means that a domain was not found in the local blocklist. It does **not** guarantee that the website is safe.
+- Subdomain matching is disabled by default and can be enabled through the `SUBDOMAIN_MATCH` environment variable.
+- API cost values are estimates based on configurable example pricing, not guaranteed billing amounts.
+- Results depend on the Gemini model, API availability, and agent behavior.
+
+## Project Objective
+
+The purpose of this project is to demonstrate a structured approach to evaluating AI agents beyond their final answers, with particular attention to tool usage, reliability, instruction-following, and performance.
+
+---
